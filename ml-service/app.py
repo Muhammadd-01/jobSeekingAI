@@ -114,6 +114,21 @@ async def rank_jobs(
         
     return {"ranked_jobs": ranked_jobs}
 
+@app.get("/search-jobs")
+async def search_jobs(
+    q: str = "",
+    limit: int = 50,
+    location: str = "",
+    api_key: str = Depends(get_api_key)
+):
+    try:
+        from models.job_matcher.job_aggregator import fetch_jobs
+        jobs = await fetch_jobs(query=q, limit=limit, location=location)
+        return {"jobs": jobs}
+    except Exception as e:
+        logger.error(f"Error searching jobs: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)

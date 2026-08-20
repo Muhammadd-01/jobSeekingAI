@@ -22,7 +22,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="jobs/index"
+        name="jobs"
         options={{
           title: 'Jobs',
           tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>💼</Text>,
