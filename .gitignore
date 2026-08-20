@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+*.egg
+
+# ML Models (too large for git)
+ml-service/models/saved/*.pkl
+ml-service/models/saved/*.joblib
+ml-service/models/saved/*.pt
+ml-service/models/saved/*.bin
+ml-service/data/raw/*
+ml-service/data/processed/*
+!ml-service/data/raw/.gitkeep
+!ml-service/data/processed/.gitkeep
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Supabase
+backend/supabase/.temp/
+
+# Build
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Expo
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
